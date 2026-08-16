@@ -1,0 +1,830 @@
+.sim {
+  min-height: 100vh;
+  padding: 18px;
+  background: radial-gradient(circle at 50% 35%, #123341, #03090e 68%);
+}
+.world {
+  position: relative;
+  min-height: calc(100vh - 36px);
+  overflow: hidden;
+  border: 1px solid #2b5964;
+  background: #06121b;
+  box-shadow:
+    0 0 0 4px #061017,
+    0 30px 80px #000;
+}
+.mock-world,
+.world-video,
+.vignette {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.world-video {
+  z-index: 1;
+  opacity: 0;
+  transform: var(--scene-transform, none);
+  transform-origin: 50% 62%;
+  transition: opacity 0.45s ease, transform 0.42s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.world-video.active {
+  opacity: 1;
+}
+.mock-world {
+  background:
+    linear-gradient(rgba(2, 16, 23, 0.08), rgba(2, 16, 23, 0.26)),
+    url("/runway-seed.png") center / cover no-repeat;
+  overflow: hidden;
+  transform: var(--scene-transform, none);
+  transform-origin: 50% 62%;
+  transition: opacity 0.35s ease, transform 0.42s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.mock-world.hidden {
+  opacity: 0;
+}
+.mock-world .sky,
+.mock-world .mountains,
+.mock-world .runway,
+.mock-world .runway-lights {
+  display: none;
+}
+.sky {
+  height: 48%;
+  background:
+    radial-gradient(
+      ellipse at 58% 40%,
+      #f3b67c 0,
+      #cd7d63 19%,
+      transparent 43%
+    ),
+    linear-gradient(#185673, #5893a1 70%, #db9368);
+}
+.mountains {
+  position: absolute;
+  top: 34%;
+  left: -5%;
+  width: 110%;
+  height: 21%;
+  background:
+    linear-gradient(145deg, transparent 45%, #314f55 46% 55%, transparent 56%),
+    linear-gradient(35deg, transparent 45%, #446166 46% 57%, transparent 58%);
+  opacity: 0.85;
+}
+.runway {
+  position: absolute;
+  left: calc(50% - (11% + var(--offset) / 7));
+  bottom: -8%;
+  width: calc(22% + (100 - var(--distance)) * 0.5%);
+  height: 61%;
+  clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%);
+  background: linear-gradient(90deg, #42484d, #1a2024 45%, #393e42);
+  transition: 0.7s ease;
+}
+.runway i {
+  position: absolute;
+  width: 10%;
+  height: 12%;
+  background: #f7ebc8;
+  left: 45%;
+  top: calc(var(--i) * 15%);
+}
+.runway i:nth-child(1) {
+  top: 9%;
+}
+.runway i:nth-child(2) {
+  top: 27%;
+}
+.runway i:nth-child(3) {
+  top: 45%;
+}
+.runway i:nth-child(4) {
+  top: 63%;
+}
+.runway i:nth-child(5) {
+  top: 81%;
+}
+.vignette {
+  z-index: 2;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0, 8, 11, 0.55),
+      transparent 25%,
+      transparent 75%,
+      rgba(0, 8, 11, 0.55)
+    ),
+    linear-gradient(0deg, rgba(0, 4, 7, 0.8), transparent 30%);
+  pointer-events: none;
+}
+header {
+  position: absolute;
+  z-index: 4;
+  top: 30px;
+  left: 42px;
+  right: 42px;
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+}
+.eyebrow {
+  margin: 0 0 5px;
+  color: #77e9c1;
+  font: 12px "Share Tech Mono";
+  letter-spacing: 2px;
+}
+h1 {
+  margin: 0;
+  font-size: 29px;
+  letter-spacing: 0.5px;
+}
+h1 em {
+  font-size: 21px;
+  color: #a7c7c5;
+  font-style: normal;
+  font-weight: 400;
+}
+.live {
+  padding: 9px 12px;
+  background: #05251f;
+  border: 1px solid #3ec58c;
+  color: #7af6b5;
+  font: 12px "Share Tech Mono";
+  letter-spacing: 1px;
+}
+.live b {
+  animation: pulse 1.5s infinite;
+}
+.live.mock {
+  background: #2e2511;
+  border-color: #c7952b;
+  color: #ffd269;
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.25;
+  }
+}
+.flight-path {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  top: 25%;
+  height: 56%;
+  width: 1px;
+  border-left: 1px dashed #b9ffff55;
+}
+.flight-path span {
+  position: absolute;
+  top: -23px;
+  left: -28px;
+  color: #d8fffc;
+  font: 11px "Share Tech Mono";
+}
+.centerline {
+  position: absolute;
+  left: -20px;
+  height: 100%;
+  border-left: 2px solid #67e8d855;
+}
+.aircraft {
+  position: absolute;
+  top: 11%;
+  left: -32px;
+  width: 64px;
+  filter: drop-shadow(0 0 7px #67ffd1);
+  transition: transform 0.42s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.aircraft img {
+  display: block;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: screen;
+}
+.aircraft::after {
+  position: absolute;
+  left: 50%;
+  bottom: -13px;
+  transform: translateX(-50%);
+  content: "AI-271";
+  color: #c7ffec;
+  font: 9px "Share Tech Mono", monospace;
+  letter-spacing: 1px;
+  text-shadow: 0 0 8px #5fffc3;
+}
+.alert {
+  position: absolute;
+  z-index: 5;
+  top: 117px;
+  right: 42px;
+  text-align: right;
+  border-right: 3px solid;
+  padding: 7px 12px;
+  background: #08151add;
+}
+.alert span,
+.alert small {
+  display: block;
+  font: 10px "Share Tech Mono";
+  letter-spacing: 1px;
+}
+.alert strong {
+  font-size: 23px;
+}
+.green {
+  color: #7df0bd;
+  border-color: #7df0bd;
+}
+.amber {
+  color: #ffd15e;
+  border-color: #ffd15e;
+}
+.red {
+  color: #ff6f65;
+  border-color: #ff6f65;
+}
+.horizon {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  top: 48%;
+  width: 230px;
+  height: 130px;
+  transform: translate(-50%, -50%);
+  border-top: 1px solid #c8fcf566;
+  border-bottom: 1px solid #c8fcf566;
+  text-align: center;
+  color: #baffef;
+}
+.horizon-line {
+  position: absolute;
+  top: 50%;
+  left: -35px;
+  width: 300px;
+  border-top: 2px solid #a1ffe5;
+  transition: 0.3s;
+}
+.horizon span {
+  position: relative;
+  top: 50px;
+  font-size: 46px;
+  text-shadow: 0 0 10px #5affd4;
+}
+.horizon i {
+  position: absolute;
+  top: 11px;
+  font: 12px "Share Tech Mono";
+}
+.horizon i:first-of-type {
+  left: 20px;
+}
+.horizon i:last-of-type {
+  right: 20px;
+}
+.tape {
+  position: absolute;
+  z-index: 5;
+  top: 42%;
+  padding: 9px;
+  background: #061318dd;
+  border: 1px solid #58c8bb66;
+  font-family: "Share Tech Mono";
+}
+.tape b,
+.tape small {
+  display: block;
+  font-size: 10px;
+  color: #8feada;
+}
+.tape strong {
+  font-size: 25px;
+}
+.altitude {
+  left: 4%;
+}
+.speed {
+  right: 4%;
+}
+.bottom-hud {
+  position: absolute;
+  z-index: 4;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 40px;
+  align-items: end;
+}
+.meter {
+  min-width: 105px;
+  border-top: 2px solid;
+  padding-top: 4px;
+  text-align: center;
+  font-family: "Share Tech Mono";
+}
+.meter span,
+.meter small {
+  display: block;
+  font-size: 10px;
+}
+.meter strong {
+  font-size: 25px;
+}
+.heading {
+  text-align: center;
+  font-family: "Share Tech Mono";
+}
+.heading small,
+.heading span {
+  display: block;
+  font-size: 10px;
+}
+.heading b {
+  font-size: 34px;
+}
+.controls {
+  position: absolute;
+  z-index: 6;
+  right: 42px;
+  bottom: 35px;
+  display: flex;
+  max-width: 400px;
+  gap: 7px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.controls button {
+  border: 1px solid #80cdbf;
+  background: #0a1b21e8;
+  color: #c6f2e7;
+  padding: 9px 12px;
+  font-size: 13px;
+  letter-spacing: 0.6px;
+  cursor: pointer;
+}
+.controls button:hover:not(:disabled) {
+  background: #1d514f;
+}
+.controls button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.controls .primary {
+  background: #137463;
+  border-color: #70f6c9;
+}
+button:focus-visible {
+  outline: 2px solid #b8ffe8;
+  outline-offset: 2px;
+}
+.help {
+  position: absolute;
+  z-index: 4;
+  left: 42px;
+  bottom: 91px;
+  color: #a8c8c7;
+  font: 11px "Share Tech Mono";
+  line-height: 1.7;
+}
+.help b,
+.help span {
+  display: block;
+}
+.help b {
+  color: #60e5c2;
+}
+.help kbd {
+  padding: 2px 4px;
+  margin: 0 1px;
+  border: 1px solid #719d9c;
+  background: #10262c;
+  color: #eafffa;
+}
+.control-status {
+  position: absolute;
+  z-index: 6;
+  left: 42px;
+  bottom: 235px;
+  max-width: 355px;
+  padding: 6px 8px;
+  border-left: 2px solid #67e6ca;
+  background: rgba(3, 18, 23, 0.82);
+  color: #bdeee2;
+  font: 10px "Share Tech Mono", monospace;
+  letter-spacing: 0.8px;
+}
+.control-status.active {
+  border-color: #ffd15e;
+  color: #ffe7a2;
+  animation: controlNotice 0.85s ease-in-out infinite alternate;
+}
+.control-deck {
+  z-index: 7;
+  bottom: 111px;
+  display: grid;
+  gap: 6px;
+  min-width: 320px;
+  pointer-events: auto;
+}
+.control-deck b {
+  color: #60e5c2;
+  font: 10px "Share Tech Mono", monospace;
+  letter-spacing: 1px;
+}
+.control-keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+.control-keys button {
+  display: grid;
+  min-height: 44px;
+  place-items: center;
+  gap: 1px;
+  border: 1px solid #4d9386;
+  background: rgba(8, 30, 35, 0.94);
+  color: #d9fff5;
+  cursor: pointer;
+}
+.control-keys button:hover:not(:disabled) {
+  border-color: #8bffe0;
+  background: #1d514f;
+  box-shadow: 0 0 12px #4ccca044;
+}
+.control-keys button:disabled {
+  opacity: 0.32;
+  cursor: not-allowed;
+}
+.control-keys kbd {
+  min-width: 17px;
+  padding: 1px 4px;
+  border: 0;
+  background: transparent;
+  color: #eafffa;
+  font: 16px "Share Tech Mono", monospace;
+}
+.control-keys small {
+  color: #8fc7bd;
+  font: 8px "Share Tech Mono", monospace;
+  letter-spacing: 0.6px;
+}
+.distance {
+  position: absolute;
+  z-index: 4;
+  right: 42px;
+  bottom: 180px;
+  text-align: right;
+  font: 11px "Share Tech Mono";
+  color: #9cc2c1;
+}
+.distance b {
+  display: block;
+  font-size: 22px;
+  color: #e8fffd;
+}
+.outcome {
+  position: absolute;
+  z-index: 9;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 25px 45px;
+  text-align: center;
+  background: #08261cdd;
+  border: 1px solid #85ffd1;
+  color: #abffdb;
+  box-shadow: 0 0 45px #31bc7866;
+  animation: land 0.5s both;
+}
+.outcome b {
+  display: block;
+  font-size: 32px;
+  letter-spacing: 2px;
+}
+.outcome span {
+  font-size: 30px;
+}
+@keyframes land {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -70%) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+@media (max-width: 800px) {
+  .sim {
+    padding: 0;
+  }
+  .world {
+    min-height: 100vh;
+  }
+  .controls {
+    left: 15px;
+    right: 15px;
+    bottom: 15px;
+    display: grid;
+    max-width: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .controls button {
+    min-height: 38px;
+    padding: 7px 6px;
+    font-size: 10px;
+  }
+  .help.control-deck {
+    left: 15px;
+    bottom: 153px;
+    display: grid;
+    min-width: 0;
+    width: calc(100% - 30px);
+  }
+  .control-status {
+    left: 15px;
+    bottom: 270px;
+    max-width: calc(100% - 30px);
+    font-size: 9px;
+  }
+  header {
+    top: 18px;
+    left: 18px;
+    right: 18px;
+  }
+  .live {
+    max-width: 170px;
+    font-size: 9px;
+  }
+  .alert {
+    top: 138px;
+    right: 18px;
+  }
+  .bottom-hud {
+    display: none;
+  }
+  .tape {
+    top: 33%;
+  }
+  .scenario-rail {
+    top: 100px;
+    left: 18px;
+    gap: 9px;
+  }
+  .scenario-rail span {
+    display: none;
+  }
+  .callout {
+    display: none;
+  }
+  .distance {
+    top: 314px;
+    right: 15px;
+    bottom: auto;
+    z-index: 5;
+  }
+  .stage-landing_issue .distance {
+    opacity: 0;
+  }
+  .horizon {
+    top: 49%;
+    transform: translate(-50%, -50%) scale(0.82);
+  }
+  h1 {
+    font-size: 20px;
+  }
+  h1 em {
+    display: block;
+    font-size: 15px;
+  }
+}
+@media (max-width: 480px) {
+  .flight-brief {
+    display: none;
+  }
+  .mission-card {
+    right: 18px;
+    left: 18px;
+    max-width: none;
+  }
+  .alert strong {
+    font-size: 18px;
+  }
+}
+
+/* Atmospheric cockpit layers stay above both the fallback image and a live LingBot stream. */
+.windscreen-glass,
+.runway-glow {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  pointer-events: none;
+}
+.windscreen-glass {
+  opacity: 0.32;
+  background:
+    linear-gradient(
+      112deg,
+      transparent 27%,
+      rgba(198, 240, 255, 0.13) 31%,
+      transparent 36%
+    ),
+    linear-gradient(
+      76deg,
+      transparent 69%,
+      rgba(255, 213, 152, 0.11) 73%,
+      transparent 76%
+    );
+  mix-blend-mode: screen;
+}
+.runway-glow {
+  background: radial-gradient(
+    ellipse at 50% 65%,
+    rgba(111, 255, 207, 0.12),
+    transparent 20%
+  );
+  animation: runwayPulse 2.6s ease-in-out infinite;
+}
+.flight-brief {
+  position: absolute;
+  z-index: 5;
+  top: 202px;
+  right: 42px;
+  display: grid;
+  gap: 3px;
+  min-width: 177px;
+  padding: 8px 10px;
+  border-left: 2px solid #67e6ca;
+  background: rgba(3, 18, 23, 0.75);
+  color: #c5fff2;
+  font:
+    11px "Share Tech Mono",
+    monospace;
+}
+.flight-brief span {
+  color: #66e8c9;
+  letter-spacing: 1px;
+}
+.flight-brief b {
+  font-size: 13px;
+  font-weight: 400;
+}
+.flight-brief small {
+  color: #91b9b5;
+  font-size: 9px;
+}
+.callout {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: 70%;
+  transform: translateX(-50%);
+  padding: 4px 9px;
+  color: #d9fff8;
+  background: rgba(1, 11, 16, 0.6);
+  font:
+    10px "Share Tech Mono",
+    monospace;
+  letter-spacing: 1.6px;
+  text-shadow: 0 0 8px #65ffd6;
+}
+.runway-obstacle {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  top: 41%;
+  width: clamp(54px, 7.5vw, 90px);
+  transform: translate(-50%, -50%);
+  text-align: center;
+  animation: obstacleAlert 0.75s ease-in-out infinite;
+}
+.scenario-rail {
+  position: absolute;
+  z-index: 6;
+  top: 106px;
+  left: 42px;
+  display: flex;
+  gap: 13px;
+  color: #78a7a4;
+  font: 9px "Share Tech Mono", monospace;
+  letter-spacing: 0.8px;
+}
+.scenario-rail div {
+  display: grid;
+  grid-template-columns: 16px auto;
+  align-items: center;
+  gap: 5px;
+}
+.scenario-rail i {
+  display: grid;
+  width: 15px;
+  height: 15px;
+  place-items: center;
+  border: 1px solid #426865;
+  border-radius: 50%;
+  font-style: normal;
+}
+.scenario-rail .active { color: #dcfff5; }
+.scenario-rail .active i { border-color: #7cf4cf; box-shadow: 0 0 10px #4ccca077; }
+.scenario-rail .complete { color: #76dabb; }
+.scenario-rail .complete i { background: #1e725e; border-color: #79e8c3; }
+.mission-card {
+  position: absolute;
+  z-index: 6;
+  top: 155px;
+  left: 42px;
+  display: grid;
+  gap: 5px;
+  max-width: 300px;
+  padding: 13px 15px;
+  border-left: 3px solid #70e9c4;
+  background: linear-gradient(90deg, rgba(3, 21, 27, 0.92), rgba(3, 21, 27, 0.52));
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+}
+.mission-card span,
+.mission-card small { color: #8dc4bb; font: 10px "Share Tech Mono", monospace; letter-spacing: 0.8px; }
+.mission-card b { color: #e2fff7; font-size: 23px; letter-spacing: 1px; }
+.runway-obstacle img {
+  display: block;
+  width: 100%;
+  mix-blend-mode: screen;
+  filter: brightness(1.12) contrast(1.12) drop-shadow(0 8px 12px rgba(0, 0, 0, 0.88));
+}
+.runway-obstacle span {
+  display: inline-block;
+  margin-top: 2px;
+  padding: 2px 4px;
+  border: 1px solid #ff786d;
+  background: rgba(54, 7, 7, 0.86);
+  color: #ffd4ce;
+  font:
+    7px "Share Tech Mono",
+    monospace;
+  letter-spacing: 1px;
+}
+.stage-landing_issue .world-video,
+.stage-landing_issue .mock-world {
+  animation: trafficApproach 4s ease-in-out infinite;
+}
+.stage-landing_issue .runway-glow {
+  background: radial-gradient(
+    ellipse at 62% 65%,
+    rgba(255, 155, 69, 0.2),
+    transparent 20%
+  );
+}
+.stage-stabilized .runway-glow {
+  background: radial-gradient(
+    ellipse at 50% 65%,
+    rgba(117, 255, 211, 0.24),
+    transparent 20%
+  );
+}
+.stage-touchdown .world,
+.stage-success .world {
+  animation: touchdownRoll 0.18s linear infinite;
+}
+.stage-go_around .world-video,
+.stage-go_around .mock-world {
+  animation: goAroundClimb 2.4s ease-in-out both;
+}
+@keyframes crosswindBuffet {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  33% {
+    transform: translate(-2px, 1px) rotate(-0.12deg);
+  }
+  66% {
+    transform: translate(2px, -1px) rotate(0.12deg);
+  }
+}
+@keyframes trafficApproach {
+  50% { transform: scale(1.012) translateY(3px); filter: contrast(1.05) saturate(1.04); }
+}
+@keyframes goAroundClimb {
+  from { transform: translateY(0) scale(1); }
+  to { transform: translateY(72px) scale(0.93); filter: brightness(1.07); }
+}
+@keyframes runwayPulse {
+  50% {
+    opacity: 0.5;
+    transform: scale(1.1);
+  }
+}
+@keyframes touchdownRoll {
+  50% {
+    transform: translateY(1px);
+  }
+}
+@keyframes obstacleAlert {
+  50% {
+    filter: brightness(1.25);
+  }
+}
+@keyframes controlNotice {
+  to { background: rgba(71, 49, 8, 0.82); }
+}
